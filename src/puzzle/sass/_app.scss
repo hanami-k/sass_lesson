@@ -1,0 +1,66 @@
+@use 'variable';
+@use 'mixin';
+
+.header {
+  height: 100px;
+  width: 400px;
+  background-color: #141f40;
+
+  &__inner {
+    display: flex;
+    position: relative;
+    top: 20px;
+    right: 20px;
+    gap: 10px;
+    width: fit-content;
+    padding: 10px;
+    margin-left: auto;
+    background-color: white;
+
+    & >li {
+      height: 40px;
+      width: 40px;
+      list-style: none;
+  }
+  }
+}
+
+.layout {
+  display: flex;
+}
+
+aside {
+  height: 250px;
+  width: 150px;
+  background-color: #80bfa8;
+}
+
+.main {
+  height: 250px;
+  width: 250px;
+  background-color: #8c2727;
+
+  & > ul > li{
+    position: relative;
+    top: 40px;
+    left: 40px;
+    margin-bottom: 10px;
+    height: 40px;
+    width: 140px;
+    border: solid 5px white; 
+    list-style: none;
+      // @include mixin.btn();
+    }
+  }
+    @each $className in variable.$classNames {
+      $index: index(variable.$classNames, $className);
+      .list_#{$className} {
+        background-color: nth(variable.$buttonColor, $index);
+      }
+    }
+
+footer{
+  height: 100px;
+  width: 400px;
+  background-color: #d98d30;
+}
