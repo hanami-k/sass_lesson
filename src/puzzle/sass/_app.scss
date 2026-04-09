@@ -56,7 +56,8 @@ aside {
   $index: index(variable.$classNames, $className);
 
   .list_#{$className} {
-    background-color: nth(variable.$buttonColor, $index);
+    $btnColor: nth(variable.$buttonColor, $index);
+    @include mixin.btn($btnColor);
   }
 }
 
